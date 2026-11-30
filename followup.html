@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-FOLLOWUP 2026-11-30a | Pro forma: Thai Baht (THB) currency button. Leumi and Bank of Israel publish no THB rate, so the rate is derived: Leumi USD transfer-sell rate / ECB USD->THB (api.frankfurter.dev), plus 3% (THB_MARKUP, Baht only), editable as before. WA Messages log POST now sends typecast:true so Airtable adds THB to the Currency select -->
 <!-- BD-FOLLOWUP 2026-11-26g | Pro forma: payment method select gets "העברה בנקאית במט"ח / Foreign Currency Bank Transfer" (value "foreign currency bank"), so the pro forma JPG can show the IBAN / SWIFT box; it already shares buildPaymentHTML, so all other 2026-11-26 image changes apply to it. Option labels: em-dashes replaced by " / ", shekel transfer labelled בש"ח -->
 <!-- BD-FOLLOWUP 2026-11-26f | Payment request JPG for a diver whose Payment Method is "Foreign Currency Bank Transfer": the bottom row becomes one full-width box (new buildFxBankRow) with beneficiary, address, bank/branch/account, IBAN, SWIFT, bank address (as on the registration form) and the red fees line, instead of the shekel account details. Other methods unchanged -->
 <!-- BD-FOLLOWUP 2026-11-26e | Payment request JPG: balance box title is now just "יתרה לתשלום" ("עד 90 יום לפני היציאה לספארי" removed, the deadline differs per trip) -->
@@ -1044,6 +1045,7 @@
         <button id="pfCurrUSD" class="active" onclick="pfSetCurrency('USD')">$ USD</button>
         <button id="pfCurrEUR" onclick="pfSetCurrency('EUR')">€ EUR</button>
         <button id="pfCurrILS" onclick="pfSetCurrency('ILS')">₪ ILS</button>
+        <button id="pfCurrTHB" onclick="pfSetCurrency('THB')">฿ THB</button>
       </div>
     </div>
 
@@ -2544,6 +2546,32 @@ function switchTab(tab) {
 // ── PRO FORMA ─────────────────────────────────────────────────────
 let _pfSelectedPaymentType = 'downpayment';
 let _pfCurrency = 'USD';
+let _thbPerUsd = null;        // ECB USD->THB, fetched on first THB use
+let _thbFetching = false;
+const THB_MARKUP = 1.03;      // THB only: +3% on the derived cross rate (no Leumi THB transfer rate exists)
+
+function pfSym() {
+  return _pfCurrency === 'EUR' ? '€' : _pfCurrency === 'ILS' ? '₪' : _pfCurrency === 'THB' ? '฿' : '$';
+}
+
+async function fetchThbRate() {
+  if (_thbFetching) return;
+  _thbFetching = true;
+  try {
+    const res = await fetch('https://api.frankfurter.dev/v1/latest?from=USD&to=THB');
+    const data = await res.json();
+    const r = data && data.rates && parseFloat(data.rates.THB);
+    if (r && !isNaN(r)) _thbPerUsd = r;
+  } catch(e) { console.warn('THB rate fetch failed:', e); }
+  _thbFetching = false;
+  if (_pfCurrency === 'THB') {
+    if (_thbPerUsd) pfSyncRates();
+    else {
+      const st = document.getElementById('pfRateStatus');
+      if (st) { st.className = 'rate-status error'; st.textContent = 'שגיאה בשער THB, הזן ידנית'; }
+    }
+  }
+}
 
 function pfSelectPaymentType(el) {
   el.closest('.card').querySelectorAll('.payment-type-btn').forEach(b => b.classList.remove('selected'));
@@ -2557,7 +2585,8 @@ function pfSetCurrency(cur) {
   document.getElementById('pfCurrUSD').classList.toggle('active', cur === 'USD');
   document.getElementById('pfCurrEUR').classList.toggle('active', cur === 'EUR');
   document.getElementById('pfCurrILS').classList.toggle('active', cur === 'ILS');
-  const sym = cur === 'EUR' ? '€' : cur === 'ILS' ? '₪' : '$';
+  document.getElementById('pfCurrTHB').classList.toggle('active', cur === 'THB');
+  const sym = pfSym();
   document.getElementById('pfActiveCurrencyBadge').textContent = cur;
   document.getElementById('pfPaymentAmountLabel').textContent = 'סכום לתשלום (' + sym + ')';
   document.getElementById('pfCurrencyWrap').dataset.symbol = sym;
@@ -2575,8 +2604,20 @@ function pfSyncRates() {
     pfUpdateNisPreview();
     return;
   }
-  const rate = (_pfCurrency === 'EUR' && _eurBaseRate) ? _eurBaseRate : _boiBaseRate;
-  const yatzig = (_pfCurrency === 'EUR' && _eurYatzig) ? _eurYatzig : null;
+  if (_pfCurrency === 'THB' && !_thbPerUsd) {
+    const st = document.getElementById('pfRateStatus');
+    if (st) { st.className = 'rate-status loading'; st.textContent = 'טוען שער THB...'; }
+    fetchThbRate();
+    return;
+  }
+  const usdYatzigEl = document.getElementById('boiYatzigDisplay');
+  const usdYatzig = usdYatzigEl && usdYatzigEl.dataset.usd ? parseFloat(usdYatzigEl.dataset.usd) : null;
+  const rate = (_pfCurrency === 'EUR' && _eurBaseRate) ? _eurBaseRate
+             : (_pfCurrency === 'THB' && _boiBaseRate) ? _boiBaseRate / _thbPerUsd * THB_MARKUP
+             : _boiBaseRate;
+  const yatzig = (_pfCurrency === 'EUR' && _eurYatzig) ? _eurYatzig
+               : (_pfCurrency === 'THB' && usdYatzig) ? usdYatzig / _thbPerUsd
+               : null;
   const rateDisplayEl = document.getElementById('pfBoiRateDisplay');
   const yatzigEl = document.getElementById('pfBoiYatzigDisplay');
   const statusEl = document.getElementById('pfRateStatus');
@@ -2584,7 +2625,7 @@ function pfSyncRates() {
     if (rateDisplayEl) rateDisplayEl.textContent = '₪' + rate.toFixed(4);
     if (yatzigEl && yatzig) yatzigEl.textContent = '₪' + yatzig.toFixed(4);
     document.getElementById('pfExchangeRate').value = rate.toFixed(4);
-    if (statusEl) { statusEl.className = 'rate-status'; statusEl.textContent = '✅ לאומי — העברות מכירה'; }
+    if (statusEl) { statusEl.className = 'rate-status'; statusEl.textContent = _pfCurrency === 'THB' ? '✅ לאומי USD / ECB THB + 3%' : '✅ לאומי — העברות מכירה'; }
   } else {
     if (statusEl) { statusEl.className = 'rate-status loading'; statusEl.textContent = 'טוען שער...'; }
   }
@@ -2604,7 +2645,7 @@ function pfDiscountManualEdit() {
 }
 
 function pfUpdateSummary() {
-  const sym = _pfCurrency === 'EUR' ? '€' : _pfCurrency === 'ILS' ? '₪' : '$';
+  const sym = pfSym();
   const safari   = parseFloat(document.getElementById('pfSafariPrice').value) || 0;
   const flight   = parseFloat(document.getElementById('pfFlightCost').value) || 0;
   const hotel    = parseFloat(document.getElementById('pfHotelCost').value) || 0;
@@ -2651,7 +2692,7 @@ async function generateProFormaImage() {
   validMsg.style.display = 'none';
 
   const nisAmount      = Math.round(amount * rate);
-  const currencySymbol = _pfCurrency === 'EUR' ? '€' : _pfCurrency === 'ILS' ? '₪' : '$';
+  const currencySymbol = pfSym();
   const typeLabels     = { downpayment:'מקדמה', final:'סופי', extras:'תוספות' };
   const typeLabel      = _pfSelectedPaymentType === 'custom'
     ? (document.getElementById('pfCustomPaymentLabel').value.trim() || '')
@@ -2779,7 +2820,7 @@ async function openProFormaWhatsApp() {
       await fetch('https://api.airtable.com/v0/' + BASE_ID + '/' + WA_MESSAGES_TABLE, {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + AIRTABLE_API_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fields: waFields })
+        body: JSON.stringify({ fields: waFields, typecast: true })
       });
     } catch(logErr) { console.warn('WA logging failed (non-critical):', logErr); }
 
