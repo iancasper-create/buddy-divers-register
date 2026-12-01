@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-REG 2026-12-01a | 261211 Myanmar: one place freed by a cancellation, per Ian $1,350 instead of $2,350. New first option upper_standard_1350 (value/price/priceNum together, wasPrice $2,350), promo pill "$1,000 הנחה". The three full-price options marked soldOut (trip otherwise full), keys unchanged so existing bookings still resolve -->
 <!-- BD-REG 2026-11-27b | 261213 Emperor Serenity: main_suite_2790 and upper_suite_2860 marked soldOut (upper_twin_2590 already was), so only lower_twin_2490 is open. Pricing options now honour soldOut (strike-through + FULL badge, still selectable, same as cabin options); before this, soldOut on a pricing option had no visible effect, so the 2026-11-10f mark never showed. New supplement single_supp_lower_1245 (sole use upgrade of the lower deck cabin, 50% of $2,490) -->
 <!-- BD-REG 2026-11-27a | New trip 270117 Best of Maldives, Emperor Serenity, 17/01-24/01/2027, USD, private registration link only (no trips.html card). One cabin upper_double_sole_4540 (upper deck double cabin, sole use). Two priced flydubai options as supplements: flight_economy_1220 (Economy return) and flight_mixed_2170 (one way Economy extra legroom, one way Business). New optional supplement flag flight: true, flight supplements are mutually exclusive, ticking one selects "flights arranged by Buddy-Divers", choosing self-arranged or undecided clears them. Config block inserted immediately before 270118 -->
 <!-- BD-REG 2026-11-26f | 270525B pricing options are now all selectable (checkboxes, any combination of Part 1/2/3, totals summed). New optional trip config pricingMulti: true, plus exclusive: true on an option (combo_6282) that clears the others when picked and is cleared when a part is picked. Other trips unchanged (radio) -->
@@ -2348,28 +2349,40 @@ const TRIPS = {
   "261211": {
     name: "🤿 ספארי מיאנמר — Myanmar Safari",
     dates: "11/12/2026 – 18/12/2026",
+    promo: "$1,000 הנחה",
     currency: "USD",
     pricing: [
+      {
+        value: "upper_standard_1350",
+        he: "מבצע בעקבות ביטול, מקום אחד בלבד: יחיד בחדר זוגי, סטנדרטי מפלס עליון (שרותים ומקלחת משותפים)",
+        en: "Cancellation offer, one place only: single in twin room, upper deck standard (shared bathroom)",
+        price: "$1,350",
+        priceNum: 1350,
+        wasPrice: "$2,350"
+      },
       {
         value: "upper_standard_2350",
         he: "יחיד בחדר זוגי — סטנדרטי מפלס עליון (שרותים ומקלחת משותפים)",
         en: "Single in twin room — upper deck standard (shared bathroom)",
         price: "$2,350",
-        priceNum: 2350
+        priceNum: 2350,
+        soldOut: true
       },
       {
         value: "main_deluxe_2470",
         he: "יחיד בחדר זוגי — דלקס מפלס ראשי",
         en: "Single in twin room — main deck deluxe",
         price: "$2,470",
-        priceNum: 2470
+        priceNum: 2470,
+        soldOut: true
       },
       {
         value: "main_master_2550",
         he: "יחיד בחדר זוגי — מאסטר מפלס ראשי (מיטה זוגית בלבד)",
         en: "Single in twin room — main deck master (double bed only)",
         price: "$2,550",
-        priceNum: 2550
+        priceNum: 2550,
+        soldOut: true
       }
     ]
   },
