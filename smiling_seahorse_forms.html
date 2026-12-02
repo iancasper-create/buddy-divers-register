@@ -42,6 +42,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Smiling Seahorse - Guest Forms</title>
+<!-- BD-SEAHORSE 2026-12-02c | Date fields refuse impossible years: trip date must be last year to +3 years (blocks typos like 20262), birthdate must be at least 8 years ago, other dates 2020 to next year. min/max on every date input + a check on submit -->
 <!-- BD-SEAHORSE 2026-12-02b | Emailed PDF prints every date as dd/mm/yyyy (was month first, e.g. 10/22/1975). Snapshot copy only, the on-screen date fields are unchanged -->
 <!-- BD-SEAHORSE 2026-12-02a | NEW: The Smiling Seahorse guest forms, the sixth guest form. 0: PADI Diver Medical 10346 (2020), 1: PADI Liability Release 10072 v4.03. Built from dune_madagascar_forms.html, compactSig JPEG signatures, FORM_NAME "Smiling Seahorse", FOLDER_NAME "Smiling Seahorse", trip date field trip-date (mandatory). noindex, nofollow -->
 <meta name="robots" content="noindex, nofollow" />
@@ -195,7 +196,7 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
     </div>
     <div class="cb">
       <div class="fr" style="margin-bottom:20px;">
-        <div class="field"><label>Trip Start Date <span style="color:#cc0000;">*</span></label><input type="date" id="trip-date"></div>
+        <div class="field"><label>Trip Start Date <span style="color:#cc0000;">*</span></label><input type="date" id="trip-date" min="2025-01-01" max="2099-12-31"></div>
         <div class="field"><label>Booked Through</label><input type="text" id="agency-name" value="Buddy-Divers"></div>
       </div>
       <hr class="divider" style="margin-top:0;">
@@ -208,8 +209,8 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
         <div class="field"><label>Email Address</label><input type="email" id="med-email" placeholder="email@example.com"></div>
       </div>
       <div class="fr">
-        <div class="field"><label>Birthdate (dd/mm/yyyy)</label><input type="date" id="med-dob"></div>
-        <div class="field"><label>Today's Date (dd/mm/yyyy)</label><input type="date" id="med-date"></div>
+        <div class="field"><label>Birthdate (dd/mm/yyyy)</label><input type="date" id="med-dob" min="1900-01-01" max="2099-12-31"></div>
+        <div class="field"><label>Today's Date (dd/mm/yyyy)</label><input type="date" id="med-date" min="2020-01-01" max="2099-12-31"></div>
       </div>
       <div class="fr">
         <div class="field"><label>Facility Name</label><input type="text" id="med-facility" value="The Smiling Seahorse" readonly></div>
@@ -359,7 +360,7 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
         <div class="sig-acts"><button class="btn-clr" data-canvas="sig-med" data-ph="sig-med-ph">Clear</button></div>
       </div>
       <div class="fr" style="margin-top:14px;">
-        <div class="field"><label>Date (dd/mm/yyyy)</label><input type="date" id="med-sig-date"></div>
+        <div class="field"><label>Date (dd/mm/yyyy)</label><input type="date" id="med-sig-date" min="2020-01-01" max="2099-12-31"></div>
         <div class="field"></div>
       </div>
       <div id="phys-warn" class="phys-warn">
@@ -406,7 +407,7 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
           <div class="sig-acts"><button class="btn-clr" data-canvas="sig-w1" data-ph="sig-w1-ph">Clear</button></div>
         </div>
         <div class="fr" style="margin-top:14px;">
-          <div class="field"><label>Date (Day/Month/Year)</label><input type="date" id="w1-sig-date"></div>
+          <div class="field"><label>Date (Day/Month/Year)</label><input type="date" id="w1-sig-date" min="2020-01-01" max="2099-12-31"></div>
           <div class="field"></div>
         </div>
         <hr class="divider">
@@ -578,14 +579,38 @@ function validatePanel(panel, idx) {
     var tripDate = document.getElementById("trip-date");
     if(!tripDate || !tripDate.value) errors.push("Trip Start Date is required");
     if(sigBlank("sig-med")) errors.push("Participant signature is required");
+    checkDateYears(panel, errors);
   } else if(idx === 1) {
     var tripDate1 = document.getElementById("trip-date");
     if(!tripDate1 || !tripDate1.value) errors.push("Trip Start Date is required (on the Diver Medical page)");
     var n1 = document.getElementById("w1-diver-1");
     if(!n1 || !n1.value.trim()) errors.push("Participant name is required on the Liability Release");
     if(sigBlank("sig-w1")) errors.push("Signature is required on the Liability Release");
+    checkDateYears(panel, errors);
   }
   return errors;
+}
+
+// Blocks impossible dates (e.g. a year typed as 20262, or a birthdate of today)
+function checkDateYears(panel, errors) {
+  var now = new Date(), thisYear = now.getFullYear();
+  var labels = { "trip-date": "Trip Start Date", "med-dob": "Birthdate" };
+  panel.querySelectorAll("input[type=date]").forEach(function(el) {
+    if(!el.value) return;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.value);
+    var label = labels[el.id] || "Date";
+    if(!m) { errors.push(label + " is not a valid date. Please check the year (4 digits)"); return; }
+    var y = parseInt(m[1], 10);
+    if(el.id === "trip-date") {
+      if(y < thisYear - 1 || y > thisYear + 3) errors.push("Trip Start Date looks wrong (year " + y + "). Please check the year");
+    } else if(el.id === "med-dob") {
+      var cutoff = new Date(thisYear - 8, now.getMonth(), now.getDate());
+      var dob = new Date(y, parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+      if(y < 1900 || dob > cutoff) errors.push("Birthdate looks wrong (" + m[3] + "/" + m[2] + "/" + y + "). Please enter your own date of birth");
+    } else {
+      if(y < 2020 || y > thisYear + 1) errors.push(label + " looks wrong (year " + y + "). Please check the year");
+    }
+  });
 }
 
 // ── Signature pad (all 3 bug fixes applied) ───────────────────────
