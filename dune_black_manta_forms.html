@@ -42,6 +42,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DUNE Black Manta - Guest Forms</title>
+<!-- BD-DUNE-BLACK-MANTA 2026-12-02b | Date fields refuse impossible years (e.g. 20262, or a birthdate of today): min/max on every date input + checkDateYears() on submit, rule by field (trip dates last year to +3, birthdate at least 8 years ago, passport expiry, last dive, other dates 2020 to next year) -->
 <!-- BD-DUNE-BLACK-MANTA 2026-12-02a | Emailed PDF prints every date as dd/mm/yyyy (was month first, e.g. 10/22/1975). Snapshot copy only, the on-screen date fields are unchanged -->
 <meta name="robots" content="noindex, nofollow" />
 <!-- BD-DUNE-BLACK-MANTA 2026-08-19a | noindex, nofollow added: this page is not for search engines. It is deliberately NOT disallowed in the new robots.txt: a crawler that is blocked from fetching a page never reads the noindex inside it, so blocking would make this page harder to keep out of Google, not easier -->
@@ -188,7 +189,7 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
     </div>
     <div class="cb">
       <div class="fr3">
-        <div class="field"><label>Cruise Date</label><input type="date" id="cruise-date"></div>
+        <div class="field"><label>Cruise Date</label><input type="date" min="1900-01-01" max="2099-12-31" id="cruise-date"></div>
         <div class="field"><label>Itinerary</label><input type="text" id="itinerary" placeholder="Central"></div>
         <div class="field"><label>REF</label><input type="text" id="cruise-ref"></div>
       </div>
@@ -199,12 +200,12 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
         <div class="field"><label>Surname</label><input type="text" id="reg-surname"></div>
       </div>
       <div class="fr3">
-        <div class="field"><label>Date of Birth</label><input type="date" id="reg-dob"></div>
+        <div class="field"><label>Date of Birth</label><input type="date" min="1900-01-01" max="2099-12-31" id="reg-dob"></div>
         <div class="field"><label>Nationality</label><input type="text"></div>
         <div class="field"><label>Passport No.</label><input type="text"></div>
       </div>
       <div class="fr">
-        <div class="field"><label>Passport Expiry Date</label><input type="date"></div>
+        <div class="field"><label>Passport Expiry Date</label><input type="date" min="1900-01-01" max="2099-12-31"></div>
         <div class="field"><label>Mobile Phone (with country code)</label><input type="tel" placeholder="+1 234 567 8900"></div>
       </div>
       <div class="fr">
@@ -249,7 +250,7 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
       </div>
       <div class="fr3">
         <div class="field"><label>Number of Dives</label><input type="number" min="0"></div>
-        <div class="field"><label>Date of Last Dive</label><input type="date"></div>
+        <div class="field"><label>Date of Last Dive</label><input type="date" min="1900-01-01" max="2099-12-31"></div>
         <div class="field"><label>Nitrox Certification (Y/N) — if no, would you like to on board?</label><input type="text"></div>
       </div>
       <div class="field" style="margin-bottom:16px;">
@@ -290,13 +291,13 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
       </div>
       <hr class="divider"><p class="sec-title">Flight Information</p>
       <div class="fr4">
-        <div class="field"><label>Arrival Date</label><input type="date"></div>
+        <div class="field"><label>Arrival Date</label><input type="date" min="1900-01-01" max="2099-12-31"></div>
         <div class="field"><label>Arrival Flight No.</label><input type="text"></div>
         <div class="field"><label>Arrival Time</label><input type="time"></div>
         <div class="field"></div>
       </div>
       <div class="fr4">
-        <div class="field"><label>Departure Date</label><input type="date"></div>
+        <div class="field"><label>Departure Date</label><input type="date" min="1900-01-01" max="2099-12-31"></div>
         <div class="field"><label>Departure Flight No.</label><input type="text"></div>
         <div class="field"><label>Departure Time</label><input type="time"></div>
         <div class="field"></div>
@@ -334,7 +335,7 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
     </div>
     <div class="cb">
       <div class="fr" style="margin-bottom:20px;">
-        <div class="field"><label>Date of Arrival</label><input type="date" id="arrival-date"></div>
+        <div class="field"><label>Date of Arrival</label><input type="date" min="1900-01-01" max="2099-12-31" id="arrival-date"></div>
         <div class="field"><label>Agency Name</label><input type="text" id="agency-name" placeholder="Name of tour operator"></div>
       </div>
       <hr class="divider" style="margin-top:0;">
@@ -347,8 +348,8 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
         <div class="field"><label>Email Address</label><input type="email" id="med-email" placeholder="email@example.com"></div>
       </div>
       <div class="fr">
-        <div class="field"><label>Birthdate (dd/mm/yyyy)</label><input type="date" id="med-dob"></div>
-        <div class="field"><label>Today's Date (dd/mm/yyyy)</label><input type="date" id="med-date"></div>
+        <div class="field"><label>Birthdate (dd/mm/yyyy)</label><input type="date" min="1900-01-01" max="2099-12-31" id="med-dob"></div>
+        <div class="field"><label>Today's Date (dd/mm/yyyy)</label><input type="date" min="1900-01-01" max="2099-12-31" id="med-date"></div>
       </div>
       <div class="fr">
         <div class="field"><label>Facility Name</label><input type="text" value="DUNE Black Manta Liveaboard"></div>
@@ -498,7 +499,7 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
         <div class="sig-acts"><button class="btn-clr" data-canvas="sig-med" data-ph="sig-med-ph">Clear</button></div>
       </div>
       <div class="fr" style="margin-top:14px;">
-        <div class="field"><label>Date (dd/mm/yyyy)</label><input type="date" id="med-sig-date"></div>
+        <div class="field"><label>Date (dd/mm/yyyy)</label><input type="date" min="1900-01-01" max="2099-12-31" id="med-sig-date"></div>
         <div class="field"></div>
       </div>
       <div id="phys-warn" class="phys-warn">
@@ -656,7 +657,35 @@ function validatePanel(panel, idx) {
       if(blank) errors.push("Participant signature is required");
     }
   }
+  checkDateYears(panel, errors);
   return errors;
+}
+
+// Blocks impossible dates (e.g. a year typed as 20262, or a birthdate of today). Rule depends on the field's label.
+function checkDateYears(panel, errors) {
+  var now = new Date(), thisYear = now.getFullYear();
+  var tripIds = { "cruise-date":1, "arrival-date":1, "waiver-depart":1, "aq-tour":1 };
+  panel.querySelectorAll("input[type=date]").forEach(function(el) {
+    if(!el.value) return;
+    var f = el.closest(".field"), lab = f ? f.querySelector("label") : null;
+    var label = lab ? lab.textContent.replace(/\(.*?\)|\*/g, "").trim() : "Date";
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.value);
+    if(!m) { errors.push(label + " is not a valid date. Please check the year (4 digits)"); return; }
+    var y = parseInt(m[1], 10), shown = m[3] + "/" + m[2] + "/" + y;
+    if(/-dob$/.test(el.id) || /birth/i.test(label)) {
+      var cutoff = new Date(thisYear - 8, now.getMonth(), now.getDate());
+      var dob = new Date(y, parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+      if(y < 1900 || dob > cutoff) errors.push(label + " looks wrong (" + shown + "). Please enter your own date of birth");
+    } else if(/expir/i.test(label)) {
+      if(y < thisYear - 1 || y > thisYear + 15) errors.push(label + " looks wrong (" + shown + "). Please check the year");
+    } else if(/last dive/i.test(label)) {
+      if(y < 1950 || y > thisYear + 1) errors.push(label + " looks wrong (" + shown + "). Please check the year");
+    } else if(tripIds[el.id] || /arrival|departure|cruise|tour/i.test(label)) {
+      if(y < thisYear - 1 || y > thisYear + 3) errors.push(label + " looks wrong (" + shown + "). Please check the year");
+    } else {
+      if(y < 2020 || y > thisYear + 1) errors.push(label + " looks wrong (" + shown + "). Please check the year");
+    }
+  });
 }
 function initSig(cid,pid) {
   var cnv=document.getElementById(cid), ph=document.getElementById(pid);

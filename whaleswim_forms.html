@@ -42,6 +42,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WhaleSwim Adventures - Guest Forms</title>
+<!-- BD-WHALESWIM 2026-12-02b | Date fields refuse impossible years (e.g. 20262, or a birthdate of today): min/max on every date input + checkDateYears() on submit, rule by field (trip dates last year to +3, birthdate at least 8 years ago, passport expiry, last dive, other dates 2020 to next year) -->
 <!-- BD-WHALESWIM 2026-12-02a | Emailed PDF prints every date as dd/mm/yyyy (was month first, e.g. 10/22/1975). Snapshot copy only, the on-screen date fields are unchanged -->
 <meta name="robots" content="noindex, nofollow" />
 <!-- BD-WHALESWIM 2026-08-19a | noindex, nofollow added: this page is not for search engines. It is deliberately NOT disallowed in the new robots.txt: a crawler that is blocked from fetching a page never reads the noindex inside it, so blocking would make this page harder to keep out of Google, not easier -->
@@ -212,8 +213,8 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
         <div class="field"><label>Email Address</label><input type="email" id="aq-email" placeholder="email@example.com"></div>
       </div>
       <div class="fr">
-        <div class="field"><label>Date of Birth (dd/mm/yyyy)</label><input type="date" id="aq-dob"></div>
-        <div class="field"><label>Tour Start Date (dd/mm/yyyy)</label><input type="date" id="aq-tour" value="2026-09-05"></div>
+        <div class="field"><label>Date of Birth (dd/mm/yyyy)</label><input type="date" min="1900-01-01" max="2099-12-31" id="aq-dob"></div>
+        <div class="field"><label>Tour Start Date (dd/mm/yyyy)</label><input type="date" min="1900-01-01" max="2099-12-31" id="aq-tour" value="2026-09-05"></div>
       </div>
 
       <hr class="divider">
@@ -358,7 +359,7 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
         <label style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:9px;">Signature of Participant</label>
         <div class="sig-wrap"><canvas class="sig" id="sig-aqua" width="800" height="110"></canvas><div class="sig-ph" id="sig-aqua-ph">Sign here</div></div>
         <div class="sig-acts"><button type="button" class="btn-clr" data-canvas="sig-aqua" data-ph="sig-aqua-ph">Clear</button></div>
-        <div class="field" style="margin-top:14px;max-width:260px;"><label>Date (dd/mm/yyyy)</label><input type="date" id="aq-sig-date"></div>
+        <div class="field" style="margin-top:14px;max-width:260px;"><label>Date (dd/mm/yyyy)</label><input type="date" min="1900-01-01" max="2099-12-31" id="aq-sig-date"></div>
       </div>
 
       <hr class="divider">
@@ -390,7 +391,7 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
 
       <div class="fr">
         <div class="field"><label>Name</label><input type="text" id="w-name"></div>
-        <div class="field"><label>Participant's Date of Birth (dd/mm/yyyy)</label><input type="date" id="w-dob"></div>
+        <div class="field"><label>Participant's Date of Birth (dd/mm/yyyy)</label><input type="date" min="1900-01-01" max="2099-12-31" id="w-dob"></div>
       </div>
 
       <p style="font-size:14px;line-height:1.65;margin-bottom:14px;">I, the person named above, do hereby release <strong>WhaleSwim Adventures</strong>, its owners, employees, independent contractors and agents from all liability, and do hereby waive as against WhaleSwim Adventures, its owners, employees, independent contractors and agents all resources, claims, courses of action of any kind whatsoever, in respect of all personal injuries or property losses which I may suffer arising out of or connected with my preparation for, or participation in, the aforesaid WhaleSwim Adventures expedition, notwithstanding that such injuries or losses may have been caused solely or partly by the negligence of WhaleSwim Adventures or any of its owners, employees, independent contractors or agents.</p>
@@ -425,7 +426,7 @@ canvas.sig{display:block;width:100%;height:110px;cursor:crosshair;touch-action:n
 
       <div class="fr">
         <div class="field"><label>Dated at (City, Country)</label><input type="text" id="w-city" placeholder="City, Country"></div>
-        <div class="field"><label>Date (dd/mm/yyyy)</label><input type="date" id="w-date"></div>
+        <div class="field"><label>Date (dd/mm/yyyy)</label><input type="date" min="1900-01-01" max="2099-12-31" id="w-date"></div>
       </div>
       <div class="field" style="margin-bottom:18px;"><label>Tour Date / No.</label><input type="text" id="w-tour" value="05/09/2026 - T726D"></div>
 
@@ -623,7 +624,35 @@ function validatePanel(panel, idx) {
       errors.push("The participant is under 19, so a parent or guardian signature is required");
     }
   }
+  checkDateYears(panel, errors);
   return errors;
+}
+
+// Blocks impossible dates (e.g. a year typed as 20262, or a birthdate of today). Rule depends on the field's label.
+function checkDateYears(panel, errors) {
+  var now = new Date(), thisYear = now.getFullYear();
+  var tripIds = { "cruise-date":1, "arrival-date":1, "waiver-depart":1, "aq-tour":1 };
+  panel.querySelectorAll("input[type=date]").forEach(function(el) {
+    if(!el.value) return;
+    var f = el.closest(".field"), lab = f ? f.querySelector("label") : null;
+    var label = lab ? lab.textContent.replace(/\(.*?\)|\*/g, "").trim() : "Date";
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.value);
+    if(!m) { errors.push(label + " is not a valid date. Please check the year (4 digits)"); return; }
+    var y = parseInt(m[1], 10), shown = m[3] + "/" + m[2] + "/" + y;
+    if(/-dob$/.test(el.id) || /birth/i.test(label)) {
+      var cutoff = new Date(thisYear - 8, now.getMonth(), now.getDate());
+      var dob = new Date(y, parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+      if(y < 1900 || dob > cutoff) errors.push(label + " looks wrong (" + shown + "). Please enter your own date of birth");
+    } else if(/expir/i.test(label)) {
+      if(y < thisYear - 1 || y > thisYear + 15) errors.push(label + " looks wrong (" + shown + "). Please check the year");
+    } else if(/last dive/i.test(label)) {
+      if(y < 1950 || y > thisYear + 1) errors.push(label + " looks wrong (" + shown + "). Please check the year");
+    } else if(tripIds[el.id] || /arrival|departure|cruise|tour/i.test(label)) {
+      if(y < thisYear - 1 || y > thisYear + 3) errors.push(label + " looks wrong (" + shown + "). Please check the year");
+    } else {
+      if(y < 2020 || y > thisYear + 1) errors.push(label + " looks wrong (" + shown + "). Please check the year");
+    }
+  });
 }
 
 // ── Signature pads ────────────────────────────────────────────────
