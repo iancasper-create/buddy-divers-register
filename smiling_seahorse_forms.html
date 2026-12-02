@@ -42,6 +42,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Smiling Seahorse - Guest Forms</title>
+<!-- BD-SEAHORSE 2026-12-02b | Emailed PDF prints every date as dd/mm/yyyy (was month first, e.g. 10/22/1975). Snapshot copy only, the on-screen date fields are unchanged -->
 <!-- BD-SEAHORSE 2026-12-02a | NEW: The Smiling Seahorse guest forms, the sixth guest form. 0: PADI Diver Medical 10346 (2020), 1: PADI Liability Release 10072 v4.03. Built from dune_madagascar_forms.html, compactSig JPEG signatures, FORM_NAME "Smiling Seahorse", FOLDER_NAME "Smiling Seahorse", trip date field trip-date (mandatory). noindex, nofollow -->
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/dccbsfte0/image/upload/v1774016253/logo2_swvqfe.jpg" />
@@ -725,7 +726,14 @@ function buildSnapshotHTML() {
       } else if (tag === "textarea") {
         c.textContent = o.value;
       } else {
-        c.setAttribute("value", o.value == null ? "" : o.value);
+        if (o.type === "date") {
+          // PDF copy only: print dates as dd/mm/yyyy (the PDF renderer showed them US-style, month first)
+          var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(o.value || "");
+          c.setAttribute("type", "text");
+          c.setAttribute("value", dm ? dm[3] + "/" + dm[2] + "/" + dm[1] : (o.value || ""));
+        } else {
+          c.setAttribute("value", o.value == null ? "" : o.value);
+        }
       }
     }
     var oC = orig.querySelectorAll("canvas");

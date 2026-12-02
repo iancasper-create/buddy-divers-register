@@ -42,6 +42,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DUNE Black Manta - Guest Forms</title>
+<!-- BD-DUNE-BLACK-MANTA 2026-12-02a | Emailed PDF prints every date as dd/mm/yyyy (was month first, e.g. 10/22/1975). Snapshot copy only, the on-screen date fields are unchanged -->
 <meta name="robots" content="noindex, nofollow" />
 <!-- BD-DUNE-BLACK-MANTA 2026-08-19a | noindex, nofollow added: this page is not for search engines. It is deliberately NOT disallowed in the new robots.txt: a crawler that is blocked from fetching a page never reads the noindex inside it, so blocking would make this page harder to keep out of Google, not easier -->
 <!-- BD-DUNE-BLACK-MANTA 2026-07-02a -->
@@ -787,7 +788,14 @@ function buildSnapshotHTML() {
       } else if (tag === "textarea") {
         c.textContent = o.value;
       } else {
-        c.setAttribute("value", o.value == null ? "" : o.value);
+        if (o.type === "date") {
+          // PDF copy only: print dates as dd/mm/yyyy (the PDF renderer showed them US-style, month first)
+          var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(o.value || "");
+          c.setAttribute("type", "text");
+          c.setAttribute("value", dm ? dm[3] + "/" + dm[2] + "/" + dm[1] : (o.value || ""));
+        } else {
+          c.setAttribute("value", o.value == null ? "" : o.value);
+        }
       }
     }
     var oC = orig.querySelectorAll("canvas");
