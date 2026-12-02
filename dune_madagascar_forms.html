@@ -42,6 +42,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DUNE Madagascar - Guest Forms</title>
+<!-- BD-DUNE-MADAGASCAR 2026-12-02a | compactSig() restored: signatures go into the emailed PDF as compact JPEGs again. The 2026-06-01 fix was lost in the 2026-07-02 upload (a80d85b), so Madagascar had been sending full PNG signatures since July -->
 <meta name="robots" content="noindex, nofollow" />
 <!-- BD-DUNE-MADAGASCAR 2026-08-19a | noindex, nofollow added: this page is not for search engines. It is deliberately NOT disallowed in the new robots.txt: a crawler that is blocked from fetching a page never reads the noindex inside it, so blocking would make this page harder to keep out of Google, not easier -->
 <!-- BD-DUNE-MADAGASCAR 2026-07-02a -->
@@ -753,6 +754,26 @@ function setEmailStatus(msg, type) {
   el.style.border     = "1.5px solid "+(type==="success"?"#81c784":type==="error"?"#e57373":"#9db4e8");
 }
 
+// Signatures go into the snapshot as small white-backed JPEGs, never full PNGs
+// (PNG payloads pushed PDFBolt past its 1 MB limit, HTTP 413).
+function compactSig(src) {
+  try {
+    var maxW = 600;
+    var scale = src.width > maxW ? maxW / src.width : 1;
+    var w = Math.max(1, Math.round(src.width * scale));
+    var h = Math.max(1, Math.round(src.height * scale));
+    var tmp = document.createElement("canvas");
+    tmp.width = w; tmp.height = h;
+    var tctx = tmp.getContext("2d");
+    tctx.fillStyle = "#ffffff";
+    tctx.fillRect(0, 0, w, h);
+    tctx.drawImage(src, 0, 0, w, h);
+    return tmp.toDataURL("image/jpeg", 0.85);
+  } catch (e) {
+    return src.toDataURL("image/png");
+  }
+}
+
 // Build a self-contained, desktop-width copy of the completed form.
 // The phone does NOT render the PDF -- iOS Safari cannot lay the form out wider
 // than the phone screen, which broke every on-device attempt. Instead we
@@ -786,7 +807,7 @@ function buildSnapshotHTML() {
       var oc = oC[k], cc = cC[k]; if (!cc) continue;
       try {
         var img = document.createElement("img");
-        img.src = oc.toDataURL("image/png");
+        img.src = compactSig(oc);
         img.setAttribute("style", "display:block;width:auto;max-width:100%;height:auto;border-radius:6px;");
         if (cc.parentNode) cc.parentNode.replaceChild(img, cc);
       } catch (e) {}
