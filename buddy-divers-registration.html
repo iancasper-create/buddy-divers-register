@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-REG 2026-12-04a | 270118 Raja Ampat: one double-bed room freed by a cancellation, per Ian. New first option couple_double_5230 ($5,230 per person, value/price/priceNum together, couples and foreign passport holders only, no flights). Dates now the cruise itself 18/01-27/01/2027, pricingTitle excl. flights, promo pill "חדר זוגי אחד התפנה". full_package_6980, superior_upgrade_330 and credit_1750 marked soldOut, keys unchanged so existing bookings still resolve. Flights card left on so the couple can ask us to book flights. No fuel surcharge line, per the 2026-10-22b rule -->
 <!-- BD-REG 2026-12-01a | 261211 Myanmar: one place freed by a cancellation, per Ian $1,350 instead of $2,350. New first option upper_standard_1350 (value/price/priceNum together, wasPrice $2,350), promo pill "$1,000 הנחה". The three full-price options marked soldOut (trip otherwise full), keys unchanged so existing bookings still resolve -->
 <!-- BD-REG 2026-11-27b | 261213 Emperor Serenity: main_suite_2790 and upper_suite_2860 marked soldOut (upper_twin_2590 already was), so only lower_twin_2490 is open. Pricing options now honour soldOut (strike-through + FULL badge, still selectable, same as cabin options); before this, soldOut on a pricing option had no visible effect, so the 2026-11-10f mark never showed. New supplement single_supp_lower_1245 (sole use upgrade of the lower deck cabin, 50% of $2,490) -->
 <!-- BD-REG 2026-11-27a | New trip 270117 Best of Maldives, Emperor Serenity, 17/01-24/01/2027, USD, private registration link only (no trips.html card). One cabin upper_double_sole_4540 (upper deck double cabin, sole use). Two priced flydubai options as supplements: flight_economy_1220 (Economy return) and flight_mixed_2170 (one way Economy extra legroom, one way Business). New optional supplement flag flight: true, flight supplements are mutually exclusive, ticking one selects "flights arranged by Buddy-Divers", choosing self-arranged or undecided clears them. Config block inserted immediately before 270118 -->
@@ -2951,20 +2952,29 @@ const TRIPS = {
   },
   "270118": {
     name: "🤿 ראג'ה אמפאט — Raja Ampat",
-    dates: "16/01/2027 – 28/01/2027",
-    note: "🚢 הפלגה בפועל: 18–27 בינואר | ספינה: DUNE Aurora | מלווה: אמיר פיירמן",
+    dates: "18/01/2027 – 27/01/2027",
+    note: "🚢 9 לילות ספינה | ספינה: DUNE Aurora | מלווה: אמיר פיירמן | לבעלי דרכונים זרים בלבד",
+    promo: "חדר זוגי אחד התפנה",
     currency: "USD",
     pricingTitle: {
-      he: "עלות הספארי כולל טיסות",
-      en: "Safari Pricing (incl. flights)"
+      he: "עלות הספארי ללא טיסות",
+      en: "Safari Pricing (excl. flights)"
     },
     pricing: [
+      {
+        value: "couple_double_5230",
+        he: "בעקבות ביטול, חדר זוגי אחד בלבד עם מיטה זוגית: מחיר לאדם, להזמנה זוגית בלבד ולבעלי דרכונים זרים בלבד. 9 לילות ספינה, ללא טיסות (נשמח לסייע בהזמנתן)",
+        en: "Cancellation offer, one double-bed room only: price per person, couples only, foreign passport holders only. 9 nights liveaboard, flights not included (we are happy to help book them)",
+        price: "$5,230",
+        priceNum: 5230
+      },
       {
         value: "full_package_6980",
         he: "חבילה מלאה, כולל טיסות, העברות ולינת מעבר — 9 לילות ספינה",
         en: "Full package incl. flights, transfers & transit hotel — 9 nights liveaboard",
         price: "$6,980",
-        priceNum: 6980
+        priceNum: 6980,
+        soldOut: true
       },
       {
         value: "superior_upgrade_330",
@@ -2972,7 +2982,8 @@ const TRIPS = {
         en: "Upgrade to Main Deck Superior Cabin",
         price: "$330",
         priceNum: 330,
-        supplement: true
+        supplement: true,
+        soldOut: true
       },
       {
         value: "credit_1750",
@@ -2980,7 +2991,8 @@ const TRIPS = {
         en: "Cash Credit for Self-Arranged Flights",
         price: "$1,750",
         priceNum: -1750,
-        supplement: true
+        supplement: true,
+        soldOut: true
       }
     ]
   },
