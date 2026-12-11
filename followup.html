@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-FOLLOWUP 2026-12-11a | 261213 option label for lower_twin_2590 ($2,590, BD-REG 2026-12-11a) added; lower_twin_2490 kept -->
 <!-- BD-FOLLOWUP 2026-12-01a | 261211 option label for upper_standard_1350 ($1,350 cancellation offer, BD-REG 2026-12-01a) added; older labels kept -->
 <!-- BD-FOLLOWUP 2026-11-30a | Pro forma: Thai Baht (THB) currency button. Leumi and Bank of Israel publish no THB rate, so the rate is derived: Leumi USD transfer-sell rate / ECB USD->THB (api.frankfurter.dev), plus 3% (THB_MARKUP, Baht only), editable as before. WA Messages log POST now sends typecast:true so Airtable adds THB to the Currency select -->
 <!-- BD-FOLLOWUP 2026-11-26g | Pro forma: payment method select gets "העברה בנקאית במט"ח / Foreign Currency Bank Transfer" (value "foreign currency bank"), so the pro forma JPG can show the IBAN / SWIFT box; it already shares buildPaymentHTML, so all other 2026-11-26 image changes apply to it. Option labels: em-dashes replaced by " / ", shekel transfer labelled בש"ח -->
@@ -2884,7 +2885,7 @@ const CF_TRIPS_FALLBACK = {
   "261004": { name:"Best of Maldives", dest:"the Maldives", vessel:"Emperor Explorer II", arrive:"4 October 2026", depart:"11 October 2026", currency:"USD",
     opts:{"lower_twin_2452": "Standard room, lower deck, double bed and single bed", "main_suite_2735": "Main deck suite, double bed and single bed", "upper_suite_2735": "Upper deck suite, double bed and single bed"} },
   "261213": { name:"Best of Maldives", dest:"the Maldives", vessel:"Emperor Serenity", arrive:"13 December 2026", depart:"20 December 2026", currency:"USD",
-    opts:{"lower_twin_2490": "Standard cabin, lower deck, double bed and single bed", "upper_twin_2590": "Standard cabin, upper deck, double bed and single bed", "main_suite_2790": "Main deck suite, double bed and single bed", "upper_suite_2860": "Upper deck suite, double bed and single bed"} },
+    opts:{"lower_twin_2590": "Standard cabin, lower deck, double bed and single bed", "lower_twin_2490": "Standard cabin, lower deck, double bed and single bed", "upper_twin_2590": "Standard cabin, upper deck, double bed and single bed", "main_suite_2790": "Main deck suite, double bed and single bed", "upper_suite_2860": "Upper deck suite, double bed and single bed"} },
   "261009": { name:"Madagascar Safari", dest:"Madagascar", vessel:"DUNE Madagascar", arrive:"9 October 2026", depart:"18 October 2026", currency:"EUR",
     opts:{"twin_2890": "Single occupancy in twin room", "twin_2690": "Non-diver sharing twin room", "single_supplement": "Single room supplement (add-on)"} },
   "261022": { name:"Galapagos Safari", dest:"the Galapagos Islands", vessel:"", arrive:"22 October 2026", depart:"29 October 2026", currency:"USD",

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-REG 2026-12-11a | 261213 Emperor Serenity: lower deck standard cabin $2,490 -> $2,590 per Ian (lower_twin_2490 -> lower_twin_2590, value/price/priceNum together, wasPrice $3,710 kept). Sole use upgrade kept at 50% of the cabin: single_supp_lower_1245 -> single_supp_lower_1295 ($1,295). Promo "32% הנחה" unchanged -->
 <!-- BD-REG 2026-12-04a | 270118 Raja Ampat: one double-bed room freed by a cancellation, per Ian. New first option couple_double_5230 ($5,230 per person, value/price/priceNum together, couples and foreign passport holders only, no flights). Dates now the cruise itself 18/01-27/01/2027, pricingTitle excl. flights, promo pill "חדר זוגי אחד התפנה". full_package_6980, superior_upgrade_330 and credit_1750 marked soldOut, keys unchanged so existing bookings still resolve. Flights card left on so the couple can ask us to book flights. No fuel surcharge line, per the 2026-10-22b rule -->
 <!-- BD-REG 2026-12-01a | 261211 Myanmar: one place freed by a cancellation, per Ian $1,350 instead of $2,350. New first option upper_standard_1350 (value/price/priceNum together, wasPrice $2,350), promo pill "$1,000 הנחה". The three full-price options marked soldOut (trip otherwise full), keys unchanged so existing bookings still resolve -->
 <!-- BD-REG 2026-11-27b | 261213 Emperor Serenity: main_suite_2790 and upper_suite_2860 marked soldOut (upper_twin_2590 already was), so only lower_twin_2490 is open. Pricing options now honour soldOut (strike-through + FULL badge, still selectable, same as cabin options); before this, soldOut on a pricing option had no visible effect, so the 2026-11-10f mark never showed. New supplement single_supp_lower_1245 (sole use upgrade of the lower deck cabin, 50% of $2,490) -->
@@ -2060,12 +2061,12 @@ const TRIPS = {
     },
     pricing: [
       {
-        value: "lower_twin_2490",
+        value: "lower_twin_2590",
         he: "חדר רגיל מפלס תחתון, מיטה זוגית ומיטת יחיד",
         en: "Standard cabin, lower deck, double bed and single bed",
         wasPrice: "$3,710",
-        price: "$2,490",
-        priceNum: 2490
+        price: "$2,590",
+        priceNum: 2590
       },
       {
         value: "upper_twin_2590",
@@ -2095,11 +2096,11 @@ const TRIPS = {
         soldOut: true
       },
       {
-        value: "single_supp_lower_1245",
+        value: "single_supp_lower_1295",
         he: "שדרוג לשימוש יחיד.ה, חדר רגיל מפלס תחתון (תוספת 50%)",
         en: "Sole use upgrade, lower deck standard cabin (50% supplement)",
-        price: "$1,245",
-        priceNum: 1245,
+        price: "$1,295",
+        priceNum: 1295,
         supplement: true
       }
     ]
