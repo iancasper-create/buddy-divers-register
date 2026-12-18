@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-FOLLOWUP 2026-12-18a | Trip 270221 (Best of Maldives, Emperor Explorer II, 21/02-28/02/2027, USD) added to all three trip maps: tripCountries, tripNames, CF_TRIPS_FALLBACK (options lower_twin_3776, main_suite_4150) -->
 <!-- BD-FOLLOWUP 2026-12-11a | 261213 option label for lower_twin_2590 ($2,590, BD-REG 2026-12-11a) added; lower_twin_2490 kept -->
 <!-- BD-FOLLOWUP 2026-12-01a | 261211 option label for upper_standard_1350 ($1,350 cancellation offer, BD-REG 2026-12-01a) added; older labels kept -->
 <!-- BD-FOLLOWUP 2026-11-30a | Pro forma: Thai Baht (THB) currency button. Leumi and Bank of Israel publish no THB rate, so the rate is derived: Leumi USD transfer-sell rate / ECB USD->THB (api.frankfurter.dev), plus 3% (THB_MARKUP, Baht only), editable as before. WA Messages log POST now sends typecast:true so Airtable adds THB to the Currency select -->
@@ -2097,7 +2098,7 @@ function buildPaymentHTML(booking, amount, nisAmount, rate, notes, paidSoFar, sa
     '270525B': 'אינדונזיה, צפון סולאווסי וקומודו',
     '270609': 'אינדונזיה, קומודו',
     '270422': 'פיליפינים — טובטאהה',
-    '260801': 'מלדיביים', '261004': 'מלדיביים', '261213': 'מלדיביים',
+    '260801': 'מלדיביים', '261004': 'מלדיביים', '261213': 'מלדיביים', '270221': 'מלדיביים',
   };
   const tripCountry = tripCountries[booking.tripId] || '';
 
@@ -2290,7 +2291,7 @@ async function generatePaymentImage() {
     '270609':'קומודו, Solitude Adventurer, יוני 2027',
     '270422':'טובטאהה — פיליפינים — אפריל 2027',
     '260801':'מלדיביים — Black Manta — אוגוסט 2026',
-    '261004':'מלדיביים, Emperor Explorer II, אוקטובר 2026', '261213':'מלדיביים, Emperor Serenity, דצמבר 2026',
+    '261004':'מלדיביים, Emperor Explorer II, אוקטובר 2026', '261213':'מלדיביים, Emperor Serenity, דצמבר 2026', '270221':'מלדיביים, Emperor Explorer II, פברואר 2027',
   };
   const tripDisplayName = tripNames[booking.tripId] || `טיול ${booking.tripId}`;
   const tripCurrency = booking.currency || 'USD';
@@ -2886,6 +2887,8 @@ const CF_TRIPS_FALLBACK = {
     opts:{"lower_twin_2452": "Standard room, lower deck, double bed and single bed", "main_suite_2735": "Main deck suite, double bed and single bed", "upper_suite_2735": "Upper deck suite, double bed and single bed"} },
   "261213": { name:"Best of Maldives", dest:"the Maldives", vessel:"Emperor Serenity", arrive:"13 December 2026", depart:"20 December 2026", currency:"USD",
     opts:{"lower_twin_2590": "Standard cabin, lower deck, double bed and single bed", "lower_twin_2490": "Standard cabin, lower deck, double bed and single bed", "upper_twin_2590": "Standard cabin, upper deck, double bed and single bed", "main_suite_2790": "Main deck suite, double bed and single bed", "upper_suite_2860": "Upper deck suite, double bed and single bed"} },
+  "270221": { name:"Best of Maldives", dest:"the Maldives", vessel:"Emperor Explorer II", arrive:"21 February 2027", depart:"28 February 2027", currency:"USD",
+    opts:{"lower_twin_3776": "Standard cabin, lower deck, double bed and single bed (per person, double occupancy)", "main_suite_4150": "Main deck suite, queen bed and single bed (per person, double occupancy)"} },
   "261009": { name:"Madagascar Safari", dest:"Madagascar", vessel:"DUNE Madagascar", arrive:"9 October 2026", depart:"18 October 2026", currency:"EUR",
     opts:{"twin_2890": "Single occupancy in twin room", "twin_2690": "Non-diver sharing twin room", "single_supplement": "Single room supplement (add-on)"} },
   "261022": { name:"Galapagos Safari", dest:"the Galapagos Islands", vessel:"", arrive:"22 October 2026", depart:"29 October 2026", currency:"USD",
