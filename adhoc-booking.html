@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-ADHOC 2026-12-22a | bdTripViews() shows a tick list instead of OK/Cancel: Ian picks which trips get a Bookings view, nothing ticked at the start, and a trip that already has a view under its Trip Id (e.g. one filtered with "has any of") sits in its own section naming that view. Run tools/bd-trip-views-extension/build.py after editing -->
 <!-- BD-ADHOC 2026-09-23a | bdTripViews() now covers every CURRENT trip without a Bookings view, not only trips created since a fixed date: candidates are trips departing in the future or within the last BACKFILL_DAYS (30), finished trips are skipped, and a trip with no departure date still counts. The list is still shown and confirmed before anything is created. Run tools/bd-trip-views-extension/build.py after editing -->
 <!-- BD-ADHOC 2026-09-21d | The BD trip views bookmark is replaced by a private Chrome extension (tools/bd-trip-views-extension, git-ignored, built from bdTripViews() here by build.py): Chrome applies Airtable's CSP to javascript: bookmarks and blocked it silently. Install link removed, last card and Done screen now point to the extension button -->
 <!-- BD-ADHOC 2026-09-21c | New trips get their Bookings view: a "BD trip views" bookmark (install link in the last card) runs inside Airtable, where the logged-in session can use the internal /v0.3 view calls the public API lacks. For each trip created since 2026-09-21 with no view filtered on it, it duplicates the neighbouring trip view (same columns, lands in date order), names it "<Trip Id> <Trip Name>", sets Trip = that trip, and re-reads the view to confirm the filter. Asks before adding anything. Done screen reminds to click it after a new trip -->
@@ -441,8 +442,7 @@
       Airtable does not let this page create views, so a new trip gets its view in the Bookings list
       from a button that runs inside Airtable. It adds a view named like the others
       (<b>261218 Turks &amp; Caicos</b>), copies the columns of the trip view next to it, filters it on
-      the trip, and puts it in date order. It only looks at trips created since 21/09/2026, and never
-      touches a trip that already has a view.
+      the trip, and puts it in date order. It never changes a view that already exists.
     </div>
     <div class="note">
       The button is a small private Chrome extension called <b>BD trip views</b>, installed once on
@@ -451,8 +451,8 @@
     </div>
     <div class="note">
       <b>After writing a new trip:</b> open <a href="https://airtable.com/app2RAeuaXaWrHOan/tblMCB8nCSoRuiTKI" target="_blank" rel="noopener">Airtable Bookings</a>
-      and click the <b>BD trip views</b> button next to Chrome's address bar. It lists what it will add
-      and asks before doing anything.
+      and click the <b>BD trip views</b> button next to Chrome's address bar. It lists the trips without
+      a view. Tick the ones you want and press <b>Add</b>; trips you leave unticked are skipped.
     </div>
   </div>
 
@@ -1476,7 +1476,7 @@ async function bdTripViews() {
      current trip that has no such view yet. Current means it departs in the future or left
      within the last BACKFILL_DAYS, so finished trips are left alone. It duplicates the
      neighbouring trip view, so columns, hidden fields and sort match, and it lands in date
-     order. Nothing is created before the list is shown and confirmed. */
+     order. Only the trips ticked in the list are created; nothing is ticked at the start. */
   const APP = 'app2RAeuaXaWrHOan', BOOKINGS = 'tblMCB8nCSoRuiTKI', TRIPS = 'tbl8KGVwkIHi26plq';
   const TRIP_FIELD = 'fldqN75NRMCt0Ex3A', BACKFILL_DAYS = 30;
   if (location.hostname !== 'airtable.com' || location.pathname.indexOf(APP) === -1) {
@@ -1508,6 +1508,72 @@ async function bdTripViews() {
       { includeDataForViewIds: [vid], mayOnlyIncludeRowAndCellDataForIncludedViews: true, mayExcludeCellDataForLargeViews: true });
     const vd = d.viewDatas || [];
     return Array.isArray(vd) ? vd[0] : vd[vid];
+  };
+  const pickTrips = function (list) {
+    /* tick list on top of Airtable; resolves to the ticked trips, or [] on Cancel / Esc.
+       Built with createElement only, so Airtable's page rules have nothing to block */
+    return new Promise(function (resolve) {
+      const mk = function (tag, css, text) {
+        const e = document.createElement(tag);
+        e.style.cssText = css;
+        if (text) e.textContent = text;
+        return e;
+      };
+      const font = 'font-family:-apple-system,Helvetica,Arial,sans-serif;';
+      const dlg = mk('dialog', font + 'width:520px;max-width:92vw;max-height:84vh;padding:0;border:0;border-radius:12px;color:#1a3a5c;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.35);');
+      const box = mk('div', 'display:flex;flex-direction:column;max-height:84vh;box-sizing:border-box;padding:20px 22px;');
+      box.appendChild(mk('div', 'font-size:18px;font-weight:700;margin-bottom:4px;', 'Add Bookings views'));
+      box.appendChild(mk('div', 'font-size:13px;color:#5a6b7c;margin-bottom:12px;', 'Tick the trips you want. Anything left unticked is skipped.'));
+      const scroll = mk('div', 'overflow:auto;flex:1 1 auto;border-top:1px solid #dde5ec;border-bottom:1px solid #dde5ec;');
+      const checks = [];
+      const add = mk('button', font + 'padding:9px 18px;border:0;border-radius:8px;background:#d4692a;color:#fff;font-size:14px;font-weight:700;');
+      const refresh = function () {
+        const n = checks.filter(function (c) { return c.box.checked; }).length;
+        add.textContent = n ? 'Add ' + n + (n === 1 ? ' view' : ' views') : 'Add';
+        add.disabled = !n;
+        add.style.opacity = n ? '1' : '.45';
+        add.style.cursor = n ? 'pointer' : 'default';
+      };
+      const section = function (title, items) {
+        if (!items.length) return;
+        scroll.appendChild(mk('div', 'font-size:12px;font-weight:700;color:#5a6b7c;padding:12px 4px 4px;', title));
+        items.forEach(function (t) {
+          const row = mk('label', 'display:flex;gap:10px;align-items:flex-start;padding:8px 4px;cursor:pointer;font-size:14px;');
+          const c = mk('input', 'width:17px;height:17px;margin:1px 0 0;flex:none;cursor:pointer;');
+          c.type = 'checkbox';
+          c.addEventListener('change', refresh);
+          const txt = mk('span', 'display:block;');
+          txt.appendChild(mk('span', 'display:block;font-weight:600;', t.tid + ' ' + t.name));
+          txt.appendChild(mk('span', 'display:block;font-size:12px;color:#5a6b7c;margin-top:2px;',
+            (t.dep ? 'Departs ' + t.dep.split('-').reverse().join('/') : 'No departure date') +
+            (t.existing ? '. Has view: ' + t.existing : '')));
+          row.appendChild(c);
+          row.appendChild(txt);
+          scroll.appendChild(row);
+          checks.push({ box: c, trip: t });
+        });
+      };
+      section('No view yet', list.filter(function (t) { return !t.existing; }));
+      section('Probably already has a view (ticking adds a second one)', list.filter(function (t) { return t.existing; }));
+      box.appendChild(scroll);
+      const foot = mk('div', 'display:flex;justify-content:flex-end;gap:10px;margin-top:14px;');
+      const cancel = mk('button', font + 'padding:9px 18px;border:1px solid #b9c6d2;border-radius:8px;background:#fff;color:#1a3a5c;font-size:14px;cursor:pointer;', 'Cancel');
+      foot.appendChild(cancel);
+      foot.appendChild(add);
+      box.appendChild(foot);
+      dlg.appendChild(box);
+      const finish = function (picked) { if (dlg.open) dlg.close(); dlg.remove(); resolve(picked); };
+      cancel.addEventListener('click', function () { finish([]); });
+      add.addEventListener('click', function () {
+        finish(checks.filter(function (c) { return c.box.checked; }).map(function (c) { return c.trip; }));
+      });
+      dlg.addEventListener('cancel', function (e) { e.preventDefault(); finish([]); });
+      /* keep Airtable's grid shortcuts from reacting to keys pressed in the list */
+      dlg.addEventListener('keydown', function (e) { e.stopPropagation(); });
+      refresh();
+      document.body.appendChild(dlg);
+      dlg.showModal();
+    });
   };
   const done = [];
   const tripOf = function (vd) {
@@ -1546,11 +1612,22 @@ async function bdTripViews() {
     const isReal = function (t) { return t && t.tid && !/copy/i.test(t.tid) && t.tid !== '999999'; };
     /* a trip with no departure date is treated as current rather than skipped */
     const cutoff = new Date(Date.now() - BACKFILL_DAYS * 864e5).toISOString().slice(0, 10);
-    const todo = Object.keys(trips).map(function (k) { return trips[k]; }).filter(function (t) {
+    const viewNamed = function (tid) {
+      /* a view called "<Trip Id> ..." whatever its filter; "270525" must not match "270525B" or "270525 copy" */
+      const v = views.filter(function (x) {
+        const n = String(x.name || '').trim();
+        return n.indexOf(tid) === 0 && !/^(?:[A-Za-z0-9]|\s*copy)/i.test(n.slice(tid.length));
+      })[0];
+      return v ? v.name : '';
+    };
+    const missing = Object.keys(trips).map(function (k) { return trips[k]; }).filter(function (t) {
       return isReal(t) && !covered[t.rec] && (!t.dep || t.dep >= cutoff);
     });
-    if (!todo.length) { alert('Every current trip already has its Bookings view. Nothing to add.'); return; }
-    if (!confirm('Add a Bookings view for:\n\n' + todo.map(function (t) { return t.tid + ' ' + t.name; }).join('\n') + '\n\nOK to go ahead?')) return;
+    if (!missing.length) { alert('Every current trip already has its Bookings view. Nothing to add.'); return; }
+    missing.forEach(function (t) { t.existing = viewNamed(t.tid); });
+    missing.sort(function (a, b) { return a.tid < b.tid ? -1 : 1; });
+    const todo = await pickTrips(missing);
+    if (!todo.length) return;
 
     /* templates: ordinary trip views, so the copy gets the usual columns */
     const tpls = views.filter(function (v) { return v.trip && isReal(trips[v.trip]); })
