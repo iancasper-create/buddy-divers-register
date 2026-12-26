@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-FOLLOWUP 2026-12-26a | Trip 271212 (Palau, Palau Aggressor II, 12/12-19/12/2027, USD) added to all three trip maps: tripCountries, tripNames, CF_TRIPS_FALLBACK (option double_4135) -->
 <!-- BD-FOLLOWUP 2026-12-22a | 270118 option labels for couple_double_3661 (BD-REG 2026-12-22a) and couple_double_5230 added; older labels kept -->
 <!-- BD-FOLLOWUP 2026-12-18a | Trip 270221 (Best of Maldives, Emperor Explorer II, 21/02-28/02/2027, USD) added to all three trip maps: tripCountries, tripNames, CF_TRIPS_FALLBACK (options lower_twin_3776, main_suite_4150) -->
 <!-- BD-FOLLOWUP 2026-12-11a | 261213 option label for lower_twin_2590 ($2,590, BD-REG 2026-12-11a) added; lower_twin_2490 kept -->
@@ -2087,6 +2088,7 @@ function buildPaymentHTML(booking, amount, nisAmount, rate, notes, paidSoFar, sa
     '260815': 'מדגסקר', '260828': 'פיג׳י / טונגה', '260915': 'מדגסקר', '260925': 'מדגסקר',
     '261009': 'מדגסקר', '261022': 'גלפגוס', '271014': 'גלפגוס', '280408': 'גלפגוס', '281009': 'גלפגוס',
     '281127': 'קוסטה ריקה',
+    '271212': 'פלאו',
     '261029': 'סיני', '270421': 'סיני',
     '261211': 'מיאנמר', '270106': 'מיאנמר', '270203': 'מיאנמר', '270303': 'מיאנמר',
     '270320': 'תאילנד',
@@ -2275,6 +2277,7 @@ async function generatePaymentImage() {
     '280408':'גלפגוס, Tiburon Explorer, פסח 2028',
     '281009':'גלפגוס, Humboldt Explorer, אוקטובר 2028',
     '281127':'איי קוקוס, Sea Hunter, נובמבר 2028',
+    '271212':'פלאו, Palau Aggressor II, דצמבר 2027',
     '260328':'מדגסקר — מרץ 2026', '260620':'מדגסקר — יוני 2026', '260730':'מדגסקר — יולי 2026',
     '260815':'מדגסקר — אוגוסט 2026', '260915':'מדגסקר — ספטמבר 2026 א׳', '260925':'מדגסקר — ספטמבר 2026 ב׳',
     '261009':'מדגסקר — אוקטובר 2026',
@@ -2938,6 +2941,8 @@ const CF_TRIPS_FALLBACK = {
     opts:{"cabin3_main_6695": "Cabin 3, main deck, large cabin", "cabin5_main_6695": "Cabin 5, main deck, large cabin", "cabin6_main_6695": "Cabin 6, main deck, large cabin", "cabin7_lower_6695": "Cabin 7, lower deck, 14 sqm suite with sofa", "cabin8_lower_6695": "Cabin 8, lower deck, 14 sqm suite with sofa", "cabin9_lower_6695": "Cabin 9, lower deck, 14 sqm suite with sofa"} },
   "281009": { name:"Galapagos Safari, October 2028", dest:"the Galapagos Islands", vessel:"Humboldt Explorer", arrive:"9 October 2028", depart:"16 October 2028", currency:"USD",
     opts:{"male_share_6645": "Shared cabin place (male share), 7 nights on Humboldt Explorer, full board, incl. $150 fuel surcharge"} },
+  "271212": { name:"Palau Safari", dest:"Palau", vessel:"Palau Aggressor II", arrive:"12 December 2027", depart:"19 December 2027", currency:"USD",
+    opts:{"double_4135": "Place in a double cabin"} },
   "281127": { name:"Cocos Island Full Moon Safari", dest:"Cocos Island, Costa Rica", vessel:"Sea Hunter", arrive:"27 November 2028", depart:"7 December 2028", currency:"USD",
     opts:{"lower_deck_7020": "Lower deck cabin", "upper_suite_7620": "Upper deck suite", "park_transfers_654": "Cocos Island National Park fee and San Jose transfers"} },
 };
