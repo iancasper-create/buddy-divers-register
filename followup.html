@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-FOLLOWUP 2026-12-26b | Trips 271218 and 281216 (Philippines, Atlantis Infiniti + Dumaguete, USD) added to all three trip maps: tripCountries, tripNames, CF_TRIPS_FALLBACK (options matching BD-REG 2026-12-26b) -->
 <!-- BD-FOLLOWUP 2026-12-26a | Trip 271212 (Palau, Palau Aggressor II, 12/12-19/12/2027, USD) added to all three trip maps: tripCountries, tripNames, CF_TRIPS_FALLBACK (option double_4135) -->
 <!-- BD-FOLLOWUP 2026-12-22a | 270118 option labels for couple_double_3661 (BD-REG 2026-12-22a) and couple_double_5230 added; older labels kept -->
 <!-- BD-FOLLOWUP 2026-12-18a | Trip 270221 (Best of Maldives, Emperor Explorer II, 21/02-28/02/2027, USD) added to all three trip maps: tripCountries, tripNames, CF_TRIPS_FALLBACK (options lower_twin_3776, main_suite_4150) -->
@@ -2089,6 +2090,7 @@ function buildPaymentHTML(booking, amount, nisAmount, rate, notes, paidSoFar, sa
     '261009': 'מדגסקר', '261022': 'גלפגוס', '271014': 'גלפגוס', '280408': 'גלפגוס', '281009': 'גלפגוס',
     '281127': 'קוסטה ריקה',
     '271212': 'פלאו',
+    '271218': 'פיליפינים', '281216': 'פיליפינים',
     '261029': 'סיני', '270421': 'סיני',
     '261211': 'מיאנמר', '270106': 'מיאנמר', '270203': 'מיאנמר', '270303': 'מיאנמר',
     '270320': 'תאילנד',
@@ -2278,6 +2280,8 @@ async function generatePaymentImage() {
     '281009':'גלפגוס, Humboldt Explorer, אוקטובר 2028',
     '281127':'איי קוקוס, Sea Hunter, נובמבר 2028',
     '271212':'פלאו, Palau Aggressor II, דצמבר 2027',
+    '271218':'פיליפינים, Atlantis Infiniti, דצמבר 2027',
+    '281216':'פיליפינים, Atlantis Infiniti, דצמבר 2028',
     '260328':'מדגסקר — מרץ 2026', '260620':'מדגסקר — יוני 2026', '260730':'מדגסקר — יולי 2026',
     '260815':'מדגסקר — אוגוסט 2026', '260915':'מדגסקר — ספטמבר 2026 א׳', '260925':'מדגסקר — ספטמבר 2026 ב׳',
     '261009':'מדגסקר — אוקטובר 2026',
@@ -2943,6 +2947,10 @@ const CF_TRIPS_FALLBACK = {
     opts:{"male_share_6645": "Shared cabin place (male share), 7 nights on Humboldt Explorer, full board, incl. $150 fuel surcharge"} },
   "271212": { name:"Palau Safari", dest:"Palau", vessel:"Palau Aggressor II", arrive:"12 December 2027", depart:"19 December 2027", currency:"USD",
     opts:{"double_4135": "Place in a double cabin"} },
+  "271218": { name:"Philippines Combo", dest:"the Philippines", vessel:"Atlantis Infiniti", arrive:"18 December 2027", depart:"29 December 2027", currency:"USD",
+    opts:{"full_package_5059": "Full package, sea + land: 7 nights on Atlantis Infiniti and 4 nights at Atlantis Dumaguete (per person, double occupancy, flights not included)", "boat_only_3295": "Boat only, 7 nights on Atlantis Infiniti (per person, double occupancy, flights not included)", "lower_deck_0": "Lower deck, Deluxe Twin cabin (5 cabins)", "premium_deck_200": "Main or upper deck, Premium Deluxe cabin (6 cabins)", "ocean_front_144": "Resort Ocean Front room upgrade, 4 nights", "nitrox_boat_178": "Nitrox, boat only", "nitrox_boat_resort_297": "Nitrox, boat and resort"} },
+  "281216": { name:"Philippines Combo", dest:"the Philippines", vessel:"Atlantis Infiniti", arrive:"16 December 2028", depart:"27 December 2028", currency:"USD",
+    opts:{"full_package_5059": "Full package, sea + land: 7 nights on Atlantis Infiniti and 4 nights at Atlantis Dumaguete (per person, double occupancy, flights not included)", "boat_only_3295": "Boat only, 7 nights on Atlantis Infiniti (per person, double occupancy, flights not included)", "lower_deck_0": "Lower deck, Deluxe Twin cabin (5 cabins)", "premium_deck_200": "Main or upper deck, Premium Deluxe cabin (6 cabins)", "ocean_front_144": "Resort Ocean Front room upgrade, 4 nights", "nitrox_boat_178": "Nitrox, boat only", "nitrox_boat_resort_297": "Nitrox, boat and resort"} },
   "281127": { name:"Cocos Island Full Moon Safari", dest:"Cocos Island, Costa Rica", vessel:"Sea Hunter", arrive:"27 November 2028", depart:"7 December 2028", currency:"USD",
     opts:{"lower_deck_7020": "Lower deck cabin", "upper_suite_7620": "Upper deck suite", "park_transfers_654": "Cocos Island National Park fee and San Jose transfers"} },
 };

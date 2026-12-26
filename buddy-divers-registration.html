@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-REG 2026-12-26b | New trips 271218 (18/12-29/12/2027, leader Tom Morav) and 281216 (16/12-27/12/2028, leader to be announced): Philippines, Atlantis Infiniti + Atlantis Dumaguete, USD, no flights, same prices. full_package_5059, boat_only_3295, room options lower_deck_0 / premium_deck_200, add-ons ocean_front_144, nitrox_boat_178, nitrox_boat_resort_297 -->
 <!-- BD-REG 2026-12-26a | New trip 271212 Palau, Palau Aggressor II full charter, 12/12-19/12/2027, USD, leader Amir Fairman. One option double_4135, same price for every cabin, per Ian. Palau tax 10% shown as not included, percentage only, per Ian -->
 <!-- BD-REG 2026-12-24a | 270118 Raja Ampat: couple_double_3661 marked soldOut (the freed double room has been resold by the operator) and the 30% promo pill removed, per Ian. value/price/priceNum untouched -->
 <!-- BD-REG 2026-12-22a | 270118 Raja Ampat: the freed double room is now 30% off per Ian, couple_double_5230 -> couple_double_3661 (value/price/priceNum together, wasPrice $5,230), promo pill "30% הנחה, חדר זוגי אחד התפנה". Couples and foreign passport conditions unchanged -->
@@ -2649,6 +2650,168 @@ const TRIPS = {
       {
         he: "תשלומי חובה על הספינה, לפי הפירוט בדף הטיול",
         en: "Mandatory fees paid on board, as detailed in the trip document"
+      }
+    ]
+  },
+  "271218": {
+    name: "🤿 פיליפינים קומבו | Philippines Combo",
+    dates: "18/12/2027 – 29/12/2027",
+    note: "🚢 ספארי ימי בלבד 18-25/12/2027 | 🏝️ החבילה המלאה ים ויבשה 18-29/12/2027 | מובילת הקבוצה: תום מורב",
+    currency: "USD",
+    pricingTitle: {
+      he: "עלות הטיול ללא טיסות",
+      en: "Trip pricing (excl. flights)"
+    },
+    pricing: [
+      {
+        value: "full_package_5059",
+        he: "החבילה המלאה, ים + יבשה: 7 לילות על Atlantis Infiniti ו-4 לילות בריזורט אטלנטיס דומגטה (לאדם בתפוסה זוגית, ללא טיסות)",
+        en: "Full package, sea + land: 7 nights on Atlantis Infiniti and 4 nights at Atlantis Dumaguete (per person, double occupancy, flights not included)",
+        price: "$5,059",
+        priceNum: 5059
+      },
+      {
+        value: "boat_only_3295",
+        he: "ספארי ימי בלבד, 7 לילות על Atlantis Infiniti (לאדם בתפוסה זוגית, ללא טיסות)",
+        en: "Boat only, 7 nights on Atlantis Infiniti (per person, double occupancy, flights not included)",
+        price: "$3,295",
+        priceNum: 3295
+      }
+    ],
+    roomOptions: [
+      {
+        value: "lower_deck_0",
+        he: "מפלס תחתון, חדר דלוקס טווין (5 חדרים)",
+        en: "Lower deck, Deluxe Twin cabin (5 cabins)",
+        price: "$0",
+        priceNum: 0
+      },
+      {
+        value: "premium_deck_200",
+        he: "מפלס ראשי או עליון, חדר פרמיום דלוקס (6 חדרים)",
+        en: "Main or upper deck, Premium Deluxe cabin (6 cabins)",
+        price: "$200",
+        priceNum: 200
+      }
+    ],
+    addons: [
+      {
+        value: "ocean_front_144",
+        he: "שדרוג לחדר Ocean Front בריזורט, 4 לילות",
+        en: "Resort Ocean Front room upgrade, 4 nights",
+        price: "$144",
+        priceNum: 144,
+        fullPackageOnly: true
+      },
+      {
+        value: "nitrox_boat_178",
+        he: "נייטרוקס על הספינה בלבד",
+        en: "Nitrox, boat only",
+        price: "$178",
+        priceNum: 178
+      },
+      {
+        value: "nitrox_boat_resort_297",
+        he: "נייטרוקס על הספינה ובריזורט",
+        en: "Nitrox, boat and resort",
+        price: "$297",
+        priceNum: 297,
+        fullPackageOnly: true
+      }
+    ],
+    notIncluded: [
+      {
+        he: "טיסות בינלאומיות, טיסות פנים והעברות",
+        en: "International flights, domestic flights and transfers"
+      },
+      {
+        he: "דמי שמורה ומיסי נמל $185 והיטל דלק $350, משולמים על הספינה ועשויים להשתנות",
+        en: "Marine park and port fees $185 and fuel surcharge $350, paid on board and subject to change"
+      },
+      {
+        he: "דמי שמורה בריזורט: 210 פזו לצלילת יום, 500 פזו לצלילת לילה",
+        en: "Resort marine park fees: PHP 210 per day dive, PHP 500 per night dive"
+      }
+    ]
+  },
+  "281216": {
+    name: "🤿 פיליפינים קומבו | Philippines Combo",
+    dates: "16/12/2028 – 27/12/2028",
+    note: "🚢 ספארי ימי בלבד 16-23/12/2028 | 🏝️ החבילה המלאה ים ויבשה 16-27/12/2028 | מוביל הקבוצה: יפורסם בהמשך",
+    currency: "USD",
+    pricingTitle: {
+      he: "עלות הטיול ללא טיסות",
+      en: "Trip pricing (excl. flights)"
+    },
+    pricing: [
+      {
+        value: "full_package_5059",
+        he: "החבילה המלאה, ים + יבשה: 7 לילות על Atlantis Infiniti ו-4 לילות בריזורט אטלנטיס דומגטה (לאדם בתפוסה זוגית, ללא טיסות)",
+        en: "Full package, sea + land: 7 nights on Atlantis Infiniti and 4 nights at Atlantis Dumaguete (per person, double occupancy, flights not included)",
+        price: "$5,059",
+        priceNum: 5059
+      },
+      {
+        value: "boat_only_3295",
+        he: "ספארי ימי בלבד, 7 לילות על Atlantis Infiniti (לאדם בתפוסה זוגית, ללא טיסות)",
+        en: "Boat only, 7 nights on Atlantis Infiniti (per person, double occupancy, flights not included)",
+        price: "$3,295",
+        priceNum: 3295
+      }
+    ],
+    roomOptions: [
+      {
+        value: "lower_deck_0",
+        he: "מפלס תחתון, חדר דלוקס טווין (5 חדרים)",
+        en: "Lower deck, Deluxe Twin cabin (5 cabins)",
+        price: "$0",
+        priceNum: 0
+      },
+      {
+        value: "premium_deck_200",
+        he: "מפלס ראשי או עליון, חדר פרמיום דלוקס (6 חדרים)",
+        en: "Main or upper deck, Premium Deluxe cabin (6 cabins)",
+        price: "$200",
+        priceNum: 200
+      }
+    ],
+    addons: [
+      {
+        value: "ocean_front_144",
+        he: "שדרוג לחדר Ocean Front בריזורט, 4 לילות",
+        en: "Resort Ocean Front room upgrade, 4 nights",
+        price: "$144",
+        priceNum: 144,
+        fullPackageOnly: true
+      },
+      {
+        value: "nitrox_boat_178",
+        he: "נייטרוקס על הספינה בלבד",
+        en: "Nitrox, boat only",
+        price: "$178",
+        priceNum: 178
+      },
+      {
+        value: "nitrox_boat_resort_297",
+        he: "נייטרוקס על הספינה ובריזורט",
+        en: "Nitrox, boat and resort",
+        price: "$297",
+        priceNum: 297,
+        fullPackageOnly: true
+      }
+    ],
+    notIncluded: [
+      {
+        he: "טיסות בינלאומיות, טיסות פנים והעברות",
+        en: "International flights, domestic flights and transfers"
+      },
+      {
+        he: "דמי שמורה ומיסי נמל $185 והיטל דלק $350, משולמים על הספינה ועשויים להשתנות",
+        en: "Marine park and port fees $185 and fuel surcharge $350, paid on board and subject to change"
+      },
+      {
+        he: "דמי שמורה בריזורט: 210 פזו לצלילת יום, 500 פזו לצלילת לילה",
+        en: "Resort marine park fees: PHP 210 per day dive, PHP 500 per night dive"
       }
     ]
   },
