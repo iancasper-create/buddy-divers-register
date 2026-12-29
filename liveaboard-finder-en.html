@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-LBLAH 2026-12-29b | destination button reads "בחירת יעדים" / "Select destinations" instead of all destinations, per Ian -->
 <!-- BD-LBLAH 2026-12-29a | destination list opens with no box ticked, per Ian (was: every box ticked, 2026-08-15a), and the clear-filters button returns to that. Nothing ticked still means every destination is shown; old ?dest= and ?xdest= links work as before -->
 <!-- BD-LBLAH 2026-11-14a | gold ribbon reads "הנחה בלעדית" / "Exclusive discount" when feat is 2 (an exclusive offer on a departure the operator is not discounting), so the "double discount" claim only appears when it is true -->
 <!-- BD-LBLAH 2026-09-18a | filter-list buttons (select all / clear all / filter) moved from the bottom of the dropdown to the top, under the search box and above the first country, per Ian. Both editions -->
@@ -148,7 +149,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;background:
 
    1. The .msbtn never shows a selected value. It shows either the empty label
       ("כל אזורי הצלילה", 139px) or the facet name with a count badge, so no button on
-      this row needs more than 142px - the English "All destinations". The long strings in
+      this row needs more than 142px - the English "Select destinations". The long strings in
       the table are OPTION labels, and what they really size is the dropdown PANEL, which
       is width:max(280px,100%) of its track.
    2. That 280px floor means a track narrower than 280px costs the panel nothing. יעד,
@@ -1160,7 +1161,7 @@ function filtered(skip){
 
 /* ---------- the four facets, same widget as the live page ---------- */
 const MS={};
-MS.dest=MultiSelect('msDest',{label:'Destination',empty:'All destinations',sel:S.dest,search:true,all:()=>ALL_DEST,onChange:render,
+MS.dest=MultiSelect('msDest',{label:'Destination',empty:'Select destinations',sel:S.dest,search:true,all:()=>ALL_DEST,onChange:render,
   groups:()=>{const c=tally('dest',t=>t.destination),out=[],known={};
     REGIONS.forEach(([region,keys])=>{keys.forEach(k=>known[k]=1);
       const live=keys.filter(k=>ALL_DEST.includes(k)).map(k=>[k,heDest(k),c.get(k)||0]);
