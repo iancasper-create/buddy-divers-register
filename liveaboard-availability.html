@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-LBLAH 2026-12-29a | destination list opens with no box ticked, per Ian (was: every box ticked, 2026-08-15a), and the clear-filters button returns to that. Nothing ticked still means every destination is shown; old ?dest= and ?xdest= links work as before -->
 <!-- BD-LBLAH 2026-11-14a | gold ribbon reads "הנחה בלעדית" / "Exclusive discount" when feat is 2 (an exclusive offer on a departure the operator is not discounting), so the "double discount" claim only appears when it is true -->
 <!-- BD-LBLAH 2026-09-18a | filter-list buttons (select all / clear all / filter) moved from the bottom of the dropdown to the top, under the search box and above the first country, per Ian. Both editions -->
 <!-- BD-LBLAH 2026-09-15b | booking panel heading is now "בקשה להצעת מחיר ללא כל התחייבות מצדכם" / "Request a price quote, with no commitment on your part" (was "booking request for this departure"), per Ian -->
@@ -803,13 +804,9 @@ const BOAT_NAME={};TRIPS.forEach(t=>BOAT_NAME[t.boat_id]=t.boat);
    entry never disappears: it greys out at zero instead. Ian looked for סיני
    with רק מבצעים on, found it gone, and reasonably read that as missing data. */
 const ALL_DEST=[...new Set(TRIPS.map(t=>t.destination))].filter(Boolean);
-/* Ian 2026-08-15: the destination facet opens with every box ticked, so the list reads
-   as "everything is in, untick what you do not want" instead of as an empty form you
-   have to fill in before the page means anything. All ticked and none ticked both mean
-   no destination filter (see filtered()), so the page can never open on nothing and
-   every ?dest= link sent before today still selects exactly what it always did.
-   readUrl() replaces this seed when the link carries a selection of its own. */
-ALL_DEST.forEach(d=>S.dest.add(d));
+/* Ian 2026-12-29: the destination facet opens with NO box ticked (it opened all ticked
+   from 2026-08-15). None ticked and all ticked both mean no destination filter, see
+   filtered(), so the page still opens on every departure. */
 function heDest(d){return HEB[d]||d;}
 
 /* destination -> Hebrew, grouped by region for the dropdown */
@@ -960,7 +957,7 @@ function MultiSelect(mountId, opts) {
   host.querySelector('.mclr').onclick = () => {
     opts.sel.clear(); opts.onChange(); paint(); label();
   };
-  /* Only facets that open full get this: it is the way back from "clear all". */
+  /* Only the destination facet passes opts.all, so only it gets a select-all button. */
   const mall = host.querySelector('.mall');
   if (mall) mall.onclick = () => {
     opts.all().forEach(v => opts.sel.add(v));
@@ -1003,12 +1000,10 @@ function readUrl() {
       if (x) target.add(parse ? parse(x) : x);
     });
   };
-  /* A link that names destinations replaces the all-ticked default, it does not
-     add to it: ?dest=Maldives has to mean the Maldives and nothing else. */
-  if (p.get('dest')) S.dest.clear();
   setOf('dest', S.dest);
-  /* xdest is the mirror image of dest: the all-ticked seed stays and the destinations
-     it names are taken out, which is how writeUrl() records a near-full selection. */
+  /* xdest is the mirror image of dest: start from every destination and take out the
+     ones it names, which is how writeUrl() records a near-full selection. */
+  if (p.get('xdest') && !S.dest.size) ALL_DEST.forEach(d => S.dest.add(d));
   (p.get('xdest') || '').split(',').forEach(x => {
     x = decodeURIComponent(x.trim());
     if (x) S.dest.delete(x);
@@ -1140,8 +1135,8 @@ MS.nights=MultiSelect('msNights',{label:'לילות',empty:'מספר לילות'
 
 function renderTags(){
   const bits=[];
-  /* Listing every selected destination would put 23 chips on screen for the default
-     view and 22 after a single untick. So the chips name whichever list is shorter:
+  /* Listing every selected destination would put 23 chips on screen after "select all"
+     and 22 after a single untick. So the chips name whichever list is shorter:
      what is selected while that is the smaller half, what has been removed once it is
      not, and nothing at all while the whole list is in. A 'dest+' chip puts its
      destination back rather than taking one away. */
@@ -1610,7 +1605,7 @@ $('fDeal').onclick=()=>{S.deal=!S.deal;render();};
 $('fSpots').onchange=e=>{S.minspots=Math.floor(+e.target.value||0);render();};
 let tmr;$('fText').oninput=e=>{clearTimeout(tmr);tmr=setTimeout(()=>{S.text=e.target.value;render();},200);};
 $('clr').onclick=()=>{
-  S.dest.clear();ALL_DEST.forEach(d=>S.dest.add(d));
+  S.dest.clear();
   S.boat.clear();S.itin.clear();S.nights.clear();
   S.from=DEF_FROM;S.to=DEF_TO;S.sort='date';S.text='';S.deal=false;S.minspots=0;
   syncMonthUI();$('fSort').value='date';$('fText').value='';
