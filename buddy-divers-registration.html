@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-REG 2026-12-31a | New trip 270126 Raja Ampat, Mermaid II, 26/01-03/02/2027 (8 nights, Sorong round trip), EUR, from the Mermaid quote of 30/12/2026. Options deluxe_share_4180 and deluxe_single_7780, both incl. EUR180 fuel surcharge. Park and port fees EUR295 and nitrox EUR120, each + 11% VAT, listed as not included. No leader. Config block inserted immediately before 270118 -->
 <!-- BD-REG 2026-12-27a | per Ian: offer deadline in the pricing titles of 270421, 280408 and 281127 extended from 31/12/2026 to 02/01/2027. Prices and option keys unchanged -->
 <!-- BD-REG 2026-12-26b | New trips 271218 (18/12-29/12/2027, leader Tom Morav) and 281216 (16/12-27/12/2028, leader to be announced): Philippines, Atlantis Infiniti + Atlantis Dumaguete, USD, no flights, same prices. full_package_5059, boat_only_3295, room options lower_deck_0 / premium_deck_200, add-ons ocean_front_144, nitrox_boat_178, nitrox_boat_resort_297 -->
 <!-- BD-REG 2026-12-26a | New trip 271212 Palau, Palau Aggressor II full charter, 12/12-19/12/2027, USD, leader Amir Fairman. One option double_4135, same price for every cabin, per Ian. Palau tax 10% shown as not included, percentage only, per Ian -->
@@ -3165,6 +3166,46 @@ const TRIPS = {
         priceNum: 2170,
         supplement: true,
         flight: true
+      }
+    ]
+  },
+  "270126": {
+    name: "🤿 ספארי ראג'ה אמפאט | Mermaid II",
+    dates: "26/01/2027 – 03/02/2027",
+    note: "🚢 Mermaid II | 8 לילות, 25 צלילות מתוכננות | Misool, מרכז ראג'ה אמפאט ו-Dampier Strait | עלייה וירידה בסורונג",
+    currency: "EUR",
+    pricingTitle: {
+      he: "עלות הספארי ללא טיסות",
+      en: "Safari Pricing (excl. flights)"
+    },
+    pricing: [
+      {
+        value: "deluxe_share_4180",
+        he: "מקום בחדר Deluxe משותף בסיפון הראשי, 8 לילות, כולל היטל דלק (לאדם, ללא טיסות)",
+        en: "Place in a shared Deluxe cabin, main deck, 8 nights, incl. fuel surcharge (per person, flights not included)",
+        price: "€4,180",
+        priceNum: 4180
+      },
+      {
+        value: "deluxe_single_7780",
+        he: "חדר Deluxe לשימוש יחיד בסיפון הראשי, 8 לילות, כולל היטל דלק (ללא טיסות)",
+        en: "Deluxe cabin for single use, main deck, 8 nights, incl. fuel surcharge (flights not included)",
+        price: "€7,780",
+        priceNum: 7780
+      }
+    ],
+    notIncluded: [
+      {
+        he: "אגרות שמורה ונמל (חובה): €295 + 11% מע״מ, בתשלום על הספינה",
+        en: "Marine park and port fees (mandatory): €295 + 11% VAT, paid on board"
+      },
+      {
+        he: "חבילת נייטרוקס (רשות): €120 + 11% מע״מ, בתשלום על הספינה",
+        en: "Nitrox package (optional): €120 + 11% VAT, paid on board"
+      },
+      {
+        he: "טיסות, ויזה לאינדונזיה, ביטוח נסיעות וביטוח צלילה (חובה)",
+        en: "Flights, Indonesian visa, travel insurance and dive insurance (mandatory)"
       }
     ]
   },
