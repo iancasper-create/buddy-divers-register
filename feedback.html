@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<!-- BD-FEEDBACK 2026-08-22l | the publish-name hint now offers "אנונימי" as a third option, so someone happy to have the words published but not their name has a way to say so instead of ticking the consent box off.
+<!-- BD-FEEDBACK 2027-01-01c | "מלווה הקבוצה מטעמנו" under the escort rating, was worded as a guide.
+     BD-FEEDBACK 2027-01-01b | overall rating reworded to "איך נהניתם מהטיול?" with "הציון הכללי שלכם" under it; the word "חובה" is replaced by the same asterisk the name and email fields use.
+     BD-FEEDBACK 2027-01-01a | value-for-money rating removed. New optional star rating "המענה לבקשות המיוחדות שלכם" in its place (payload key specialRequests, null when skipped) and a new optional text question "לאן תרצו לצלול איתנו בפעם הבאה?" (payload key nextDestination). Both are mapped in Make to new Airtable columns.
+     BD-FEEDBACK 2026-08-22l | the publish-name hint now offers "אנונימי" as a third option, so someone happy to have the words published but not their name has a way to say so instead of ticking the consent box off.
      BD-FEEDBACK 2026-08-22k | live Make webhook in, placeholder out. The self-disabling submit guard clears itself as a result and the form is now accepting submissions.
      BD-FEEDBACK 2026-08-22j | a skipped sub-rating is sent as null instead of 0. Airtable's Rating field rejects both 0 and "" and only takes null as "not rated", verified against the live base, so every submission that left one of the four optional stars alone would have failed at the Airtable step.
      BD-FEEDBACK 2026-08-22i | submit button blocks itself while CONFIG.webhook is still the placeholder, so the page can be deployed and viewed before the Make scenario exists without a guest ever losing a filled-in form to a failed POST. Clears itself the moment the real URL is pasted.
@@ -126,7 +129,7 @@
     /* FIELDS */
     .field { margin-bottom: 20px; }
     .field-label { display:block; font-size:15px; font-weight:600; color:var(--text); margin-bottom:8px; }
-    .field-label .req { color: var(--error); margin-inline-start:3px; }
+    .field-label .req, .rating-name .req { color: var(--error); margin-inline-start:3px; }
     .field-hint { font-size:13px; color:var(--muted); font-weight:400; margin-top:-4px; margin-bottom:8px; line-height:1.6; }
     .field-hint b { color:var(--text); font-weight:600; }
 
@@ -418,8 +421,8 @@
         <div class="rating-block headline">
           <div class="rating-row">
             <div>
-              <span class="rating-name">איך היה הטיול בסך הכל?</span>
-              <span class="rating-sub">חובה</span>
+              <span class="rating-name">איך נהניתם מהטיול? <span class="req">*</span></span>
+              <span class="rating-sub">הציון הכללי שלכם</span>
             </div>
             <div class="stars-wrap">
               <div class="stars" data-key="overall" role="radiogroup" aria-label="ציון כולל"></div>
@@ -442,7 +445,7 @@
         <div class="rating-block">
           <div class="rating-row">
             <div><span class="rating-name">המלווה בשטח</span>
-            <span class="rating-sub">מדריך הקבוצה מטעמנו</span></div>
+            <span class="rating-sub">מלווה הקבוצה מטעמנו</span></div>
             <div class="stars" data-key="guide" role="radiogroup" aria-label="המלווה בשטח"></div>
           </div>
         </div>
@@ -455,9 +458,9 @@
         </div>
         <div class="rating-block">
           <div class="rating-row">
-            <div><span class="rating-name">יחס ערך למחיר</span>
-            <span class="rating-sub">מה קיבלתם מול מה ששילמתם</span></div>
-            <div class="stars" data-key="value" role="radiogroup" aria-label="יחס ערך למחיר"></div>
+            <div><span class="rating-name">המענה לבקשות המיוחדות שלכם</span>
+            <span class="rating-sub">אוכל, ציוד, חדר או כל בקשה אחרת. אם לא ביקשתם, פשוט דלגו</span></div>
+            <div class="stars" data-key="specialRequests" role="radiogroup" aria-label="המענה לבקשות המיוחדות שלכם"></div>
           </div>
         </div>
 
@@ -474,6 +477,11 @@
           <label class="field-label" for="fImprove">מה יכולנו לעשות טוב יותר?</label>
           <div class="field-hint">כל הערה בונה, רעיון או הצעה לשיפור. זה נשלח ישירות אלינו ולא מתפרסם בשום מקום.</div>
           <textarea id="fImprove" rows="4"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fNext">לאן תרצו לצלול איתנו בפעם הבאה? <span class="opt">(לא חובה)</span></label>
+          <input type="text" id="fNext" />
         </div>
 
         <!-- Consent -->
@@ -576,7 +584,7 @@ if (guestTel)  elTel.value  = guestTel;
 
 
 /* ── Star widgets ────────────────────────────────────────────────── */
-var scores = { overall:0, preTrip:0, guide:0, boat:0, value:0 };
+var scores = { overall:0, preTrip:0, guide:0, boat:0, specialRequests:0 };
 
 function paint(row, value){
   var kids = row.children;
@@ -655,7 +663,7 @@ btn.addEventListener("click", async function(){
   var problems = [];
   if (!elName.value.trim()) { problems.push("שם מלא"); elName.classList.add("invalid"); }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(elMail.value.trim())) { problems.push("אימייל תקין"); elMail.classList.add("invalid"); }
-  if (!scores.overall) { problems.push("הציון הכולל"); }
+  if (!scores.overall) { problems.push("הציון הכללי"); }
 
   if (problems.length) {
     showError("חסר: " + problems.join(", ") + ".");
@@ -682,9 +690,10 @@ btn.addEventListener("click", async function(){
     preTrip: scores.preTrip || null,
     guide: scores.guide || null,
     boat: scores.boat || null,
-    value: scores.value || null,
+    specialRequests: scores.specialRequests || null,
     best: document.getElementById("fBest").value.trim(),
     improve: document.getElementById("fImprove").value.trim(),
+    nextDestination: document.getElementById("fNext").value.trim(),
     publishConsent: chk.checked,
     publishName: chk.checked ? document.getElementById("fPublishName").value.trim() : "",
     lowScoreAlert: scores.overall <= 3,
