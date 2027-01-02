@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BD-REG 2027-01-02a | Last Dive Date is now checked on submit: a filled-in date that is invalid (e.g. year 0262) blocks the form with the field named in the summary. Empty is still allowed. It crashed the Make registration scenario on 2027-01-02 -->
 <!-- BD-REG 2026-12-31a | New trip 270126 Raja Ampat, Mermaid II, 26/01-03/02/2027 (8 nights, Sorong round trip), EUR, from the Mermaid quote of 30/12/2026. Options deluxe_share_4180 and deluxe_single_7780, both incl. EUR180 fuel surcharge. Park and port fees EUR295 and nitrox EUR120, each + 11% VAT, listed as not included. No leader. Config block inserted immediately before 270118 -->
 <!-- BD-REG 2026-12-27a | per Ian: offer deadline in the pricing titles of 270421, 280408 and 281127 extended from 31/12/2026 to 02/01/2027. Prices and option keys unchanged -->
 <!-- BD-REG 2026-12-26b | New trips 271218 (18/12-29/12/2027, leader Tom Morav) and 281216 (16/12-27/12/2028, leader to be announced): Philippines, Atlantis Infiniti + Atlantis Dumaguete, USD, no flights, same prices. full_package_5059, boat_only_3295, room options lower_deck_0 / premium_deck_200, add-ons ocean_front_144, nitrox_boat_178, nitrox_boat_resort_297 -->
@@ -4621,6 +4622,8 @@ function validateForm() {
     ['f-emergencyName',   'emergencyName',   'englishOnly',      'שם איש קשר חירום / Emergency Contact Name'],
     ['f-emergencyPhone',  'emergencyPhone',  'emergencyPhone',   'טלפון איש קשר חירום / Emergency Phone'],
     ['f-notes',           'notes',           'text',             'הערות / Notes'],
+    // Optional: validateField passes an empty lastDive, and only rejects a filled-in bad date
+    ['f-lastDive',        'lastDive',        'lastDive',         'תאריך צלילה אחרונה / Last Dive Date'],
   ];
 
   required.forEach(([fieldId, name, type, label]) => {
